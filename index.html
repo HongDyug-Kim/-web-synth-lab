@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Web Synth Lab – Modular Synth</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <h1>WEB SYNTH LAB</h1>
+
+  <!-- 1. Synth Controls -->
+  <section class="card">
+    <h2>1. SYNTH CONTROLS</h2>
+
+    <!-- Start + Master Volume -->
+    <div class="row knob-row">
+      <button id="start-audio">Start Audio</button>
+
+      <div class="knob-block">
+        <div class="knob">
+          <div class="knob-indicator"></div>
+          <input
+            id="master-volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.3"
+          />
+        </div>
+        <div class="knob-info">
+          <div class="knob-title">Master Volume</div>
+          <div class="knob-value" id="master-volume-label">30%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Waveform -->
+    <div class="row">
+      <span class="wave-label">Waveform:</span>
+      <button class="wave-btn" data-wave="sine">Sine</button>
+      <button class="wave-btn" data-wave="square">Square</button>
+      <button class="wave-btn" data-wave="sawtooth">Saw</button>
+      <button class="wave-btn" data-wave="triangle">Triangle</button>
+    </div>
+
+    <!-- Row of knobs: Freq, Attack, Release, LFO Rate -->
+    <div class="row knob-row">
+      <!-- Frequency -->
+      <div class="knob-block">
+        <div class="knob">
+          <div class="knob-indicator"></div>
+          <input
+            id="frequency"
+            type="range"
+            min="100"
+            max="1000"
+            value="220"
+          />
+        </div>
+        <div class="knob-info">
+          <div class="knob-title">Frequency</div>
+          <div class="knob-value" id="freq-label">220 Hz</div>
+        </div>
+      </div>
+
+      <!-- Attack -->
+      <div class="knob-block">
+        <div class="knob">
+          <div class="knob-indicator"></div>
+          <input
+            id="attack"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.05"
+          />
+        </div>
+        <div class="knob-info">
+          <div class="knob-title">Attack</div>
+          <div class="knob-value" id="attack-label">0.05s</div>
+        </div>
+      </div>
+
+      <!-- Release -->
+      <div class="knob-block">
+        <div class="knob">
+          <div class="knob-indicator"></div>
+          <input
+            id="release"
+            type="range"
+            min="0"
+            max="2"
+            step="0.01"
+            value="0.30"
+          />
+        </div>
+        <div class="knob-info">
+          <div class="knob-title">Release</div>
+          <div class="knob-value" id="release-label">0.30s</div>
+        </div>
+      </div>
+
+      <!-- LFO Rate -->
+      <div class="knob-block">
+        <div class="knob">
+          <div class="knob-indicator"></div>
+          <input
+            id="lfo-rate"
+            type="range"
+            min="0"
+            max="20"
+            step="0.1"
+            value="5"
+          />
+        </div>
+        <div class="knob-info">
+          <div class="knob-title">LFO Rate (Hz)</div>
+          <div class="knob-value" id="lfo-rate-label">5 Hz</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row of knobs: LFO Depth, Filter Cutoff, Filter Q -->
+    <div class="row knob-row">
+      <!-- LFO Depth -->
+      <div class="knob-block">
+        <div class="knob">
+          <div class="knob-indicator"></div>
+          <input
+            id="lfo-depth"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="20"
+          />
+        </div>
+        <div class="knob-info">
+          <div class="knob-title">LFO Depth</div>
+          <div class="knob-value" id="lfo-depth-label">20%</div>
+        </div>
+      </div>
+
+      <!-- Filter Cutoff -->
+      <div class="knob-block">
+        <div class="knob">
+          <div class="knob-indicator"></div>
+          <input
+            id="filter-cutoff"
+            type="range"
+            min="200"
+            max="8000"
+            step="10"
+            value="2000"
+          />
+        </div>
+        <div class="knob-info">
+          <div class="knob-title">Filter Cutoff</div>
+          <div class="knob-value" id="filter-cutoff-label">2000 Hz</div>
+        </div>
+      </div>
+
+      <!-- Filter Q -->
+      <div class="knob-block">
+        <div class="knob">
+          <div class="knob-indicator"></div>
+          <input
+            id="filter-q"
+            type="range"
+            min="0.1"
+            max="20"
+            step="0.1"
+            value="1.0"
+          />
+        </div>
+        <div class="knob-info">
+          <div class="knob-title">Resonance (Q)</div>
+          <div class="knob-value" id="filter-q-label">Q = 1.0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drone Play / Stop -->
+    <div class="row">
+      <button id="play-osc">Play Drone</button>
+      <button id="stop-osc">Stop Drone</button>
+    </div>
+
+    <!-- Recording + Random Patch -->
+    <div class="row">
+      <button id="rec-start">Start Rec</button>
+      <button id="rec-stop">Stop Rec</button>
+      <button id="rec-play">Play Rec</button>
+      <button id="random-patch">Random Patch</button>
+    </div>
+  </section>
+
+  <!-- 2. Step Sequencer -->
+  <section class="card">
+    <h2>2. STEP SEQUENCER (8 STEPS)</h2>
+
+    <div id="seq-steps" class="row seq-row">
+      <button class="seq-step active" data-step="0">1</button>
+      <button class="seq-step active" data-step="1">2</button>
+      <button class="seq-step active" data-step="2">3</button>
+      <button class="seq-step active" data-step="3">4</button>
+      <button class="seq-step active" data-step="4">5</button>
+      <button class="seq-step active" data-step="5">6</button>
+      <button class="seq-step active" data-step="6">7</button>
+      <button class="seq-step active" data-step="7">8</button>
+    </div>
+
+    <div class="row">
+      <label>
+        Tempo
+        <input
+          id="seq-tempo"
+          type="range"
+          min="60"
+          max="180"
+          value="120"
+        />
+      </label>
+      <span id="seq-tempo-label">120 BPM</span>
+    </div>
+
+    <div class="row">
+      <button id="seq-start">Start Sequence</button>
+      <button id="seq-stop">Stop Sequence</button>
+    </div>
+  </section>
+
+  <!-- 3. Synth Keyboard -->
+  <section class="card">
+    <h2>3. SYNTH KEYBOARD</h2>
+    <p class="hint">Click the piano keys or use your computer keyboard (Z–M, A–L, Q–P).</p>
+
+    <div class="keyboard-wrapper">
+      <div class="keyboard">
+        <!-- White Keys -->
+        <div class="white-keys">
+          <button class="key white ui-key" data-semitone="0">
+            <span class="key-label">C</span>
+          </button>
+          <button class="key white ui-key" data-semitone="2">
+            <span class="key-label">D</span>
+          </button>
+          <button class="key white ui-key" data-semitone="4">
+            <span class="key-label">E</span>
+          </button>
+          <button class="key white ui-key" data-semitone="5">
+            <span class="key-label">F</span>
+          </button>
+          <button class="key white ui-key" data-semitone="7">
+            <span class="key-label">G</span>
+          </button>
+          <button class="key white ui-key" data-semitone="9">
+            <span class="key-label">A</span>
+          </button>
+          <button class="key white ui-key" data-semitone="11">
+            <span class="key-label">B</span>
+          </button>
+          <button class="key white ui-key" data-semitone="12">
+            <span class="key-label">C</span>
+          </button>
+        </div>
+
+        <!-- Black Keys -->
+        <button class="key black ui-key" data-semitone="1" style="left: 9%;">
+          <span class="key-label">C#</span>
+        </button>
+        <button class="key black ui-key" data-semitone="3" style="left: 22%;">
+          <span class="key-label">D#</span>
+        </button>
+
+        <button class="key black ui-key" data-semitone="6" style="left: 47%;">
+          <span class="key-label">F#</span>
+        </button>
+        <button class="key black ui-key" data-semitone="8" style="left: 60%;">
+          <span class="key-label">G#</span>
+        </button>
+        <button class="key black ui-key" data-semitone="10" style="left: 73%;">
+          <span class="key-label">A#</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="./main.js"></script>
+</body>
+</html>

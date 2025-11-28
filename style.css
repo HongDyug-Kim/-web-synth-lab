@@ -1,0 +1,500 @@
+/* ===== Global Layout ===== */
+
+:root {
+  --bg-main: #05070b;
+  --bg-panel: #11141d;
+  --bg-panel-alt: #171b26;
+  --border-gold: #f7d877;
+  --accent-gold: #ffd66b;
+  --accent-cyan: #79e0ff;
+  --text-main: #f5f7ff;
+  --text-muted: #9ba1c3;
+  --btn-green: #3fd181;
+  --btn-red: #ff5b5b;
+  --shadow-strong: 0 18px 45px rgba(0, 0, 0, 0.85);
+  --radius-lg: 18px;
+  --radius-sm: 10px;
+  --transition-fast: 0.12s ease-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    Segoe UI, sans-serif;
+  background: radial-gradient(circle at top, #171c2e 0, #05070b 55%, #010204 100%);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 12px 48px;
+}
+
+/* ===== Typography ===== */
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 32px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  text-shadow: 0 0 14px rgba(255, 214, 107, 0.45);
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+p,
+.hint {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ===== Cards ===== */
+
+.card {
+  width: 100%;
+  max-width: 980px;
+  background: radial-gradient(circle at top left, #22273a 0, #11141d 40%, #090b11 100%);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px 20px;
+  border: 1px solid rgba(247, 216, 119, 0.18);
+  box-shadow: var(--shadow-strong);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(121, 224, 255, 0.18),
+    transparent 60%
+  );
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* ===== Rows ===== */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.seq-row {
+  justify-content: space-between;
+}
+
+/* ===== Buttons (base) ===== */
+
+button {
+  appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2c3446, #11141d);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.9);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 16px 35px rgba(0, 0, 0, 0.95);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 8px 20px rgba(0, 0, 0, 0.9);
+}
+
+/* Start / Play / Stop buttons */
+
+#start-audio {
+  background: linear-gradient(180deg, #3fd181, #1e8a4f);
+  border-color: rgba(63, 209, 129, 0.65);
+  color: #06110b;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25),
+    0 12px 32px rgba(14, 207, 114, 0.6);
+}
+
+#start-audio:hover {
+  background: linear-gradient(180deg, #49e391, #1c7a47);
+}
+
+#play-osc {
+  background: linear-gradient(180deg, #2fbbff, #1563d1);
+  border-color: rgba(129, 205, 255, 0.7);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 32px rgba(47, 187, 255, 0.6);
+}
+
+#stop-osc {
+  background: linear-gradient(180deg, #ff6a6a, #b01d24);
+  border-color: rgba(255, 106, 106, 0.75);
+}
+
+/* Recording & Random Patch buttons */
+
+#rec-start {
+  background: linear-gradient(180deg, #ff5b5b, #b01414);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(255, 91, 91, 0.6);
+}
+
+#rec-stop {
+  background: linear-gradient(180deg, #c23b3b, #7b1717);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.9),
+    0 0 6px rgba(194, 59, 59, 0.6);
+}
+
+#rec-play {
+  background: linear-gradient(180deg, #4c8dff, #2148c9);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(76, 141, 255, 0.6);
+}
+
+#random-patch {
+  background: linear-gradient(180deg, #ffb347, #ff6b3d);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.9),
+    0 0 8px rgba(255, 141, 83, 0.7);
+}
+
+/* ===== Waveform Buttons ===== */
+
+.wave-label {
+  font-size: 14px;
+  color: var(--text-main);
+  margin-right: 6px;
+}
+
+.wave-btn {
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: radial-gradient(circle at top, #262e40 0, #11141d 60%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-muted);
+}
+
+.wave-btn.active {
+  background: radial-gradient(circle at top, #ffd66b 0, #f2a54a 40%, #b6532e 100%);
+  color: #241107;
+  border-color: rgba(0, 0, 0, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 10px 30px rgba(245, 164, 63, 0.8);
+}
+
+/* ===== Knob Controls ===== */
+
+.knob-row {
+  justify-content: flex-start;
+}
+
+.knob-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 110px;
+}
+
+.knob {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #ffffff 0, #c2c7d5 15%, #50576b 70%, #191c27 100%);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.9),
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  transform: translateZ(0);
+}
+
+/* 실제 회전하는 인디케이터 */
+.knob-indicator {
+  position: absolute;
+  width: 4px;
+  height: 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fefefe, #ffd66b);
+  box-shadow: 0 0 6px rgba(255, 214, 107, 0.8);
+  transform-origin: 50% 100%;
+  transform: rotate(var(--knob-angle, -90deg));
+}
+
+/* 입력 슬라이더는 투명하게 덮어 씌우기 */
+.knob input[type="range"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* 슬라이더 공통 스타일 (fallback, 혹시 직접 보일 때 깔끔하게) */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #24293a;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffd66b;
+  border: 1px solid #11141d;
+  box-shadow: 0 0 6px rgba(255, 214, 107, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffd66b;
+  border: 1px solid #11141d;
+}
+
+/* Knob labels */
+
+.knob-info {
+  text-align: center;
+}
+
+.knob-title {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.knob-value {
+  font-size: 13px;
+  color: var(--accent-cyan);
+}
+
+/* ===== Sequencer ===== */
+
+.seq-step {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: radial-gradient(circle at top, #242b3e 0, #11141d 60%);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+
+.seq-step.active {
+  color: var(--accent-gold);
+  border-color: rgba(255, 214, 107, 0.9);
+  box-shadow: 0 0 12px rgba(255, 214, 107, 0.8);
+}
+
+.seq-step.current::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgba(121, 224, 255, 0.9);
+  box-shadow: 0 0 12px rgba(121, 224, 255, 0.8);
+}
+
+/* ===== Keyboard (Piano) ===== */
+
+.keyboard-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.keyboard {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  height: 200px;
+  background: linear-gradient(180deg, #10131b, #05070b);
+  border-radius: 16px;
+  padding: 16px 14px 18px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 18px 45px rgba(0, 0, 0, 0.9);
+}
+
+/* White keys container */
+.white-keys {
+  display: flex;
+  height: 100%;
+  gap: 4px;
+}
+
+/* Base key style */
+.key {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  padding-bottom: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  transition:
+    transform 0.05s ease-out,
+    box-shadow 0.05s ease-out,
+    background 0.08s ease-out,
+    color 0.08s ease-out;
+}
+
+/* White keys */
+.key.white {
+  flex: 1;
+  background: linear-gradient(180deg, #f7f7fb, #dbdde7);
+  color: #202334;
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.key.white:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  background: linear-gradient(180deg, #eceef6, #c8cad4);
+}
+
+/* Black keys */
+.key.black {
+  position: absolute;
+  top: 16px;
+  width: 42px;
+  height: 118px;
+  background: linear-gradient(180deg, #202434, #05070c);
+  color: #f7f7fb;
+  z-index: 2;
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 1),
+    0 10px 15px rgba(0, 0, 0, 0.9),
+    inset 0 2px 0 rgba(255, 255, 255, 0.22);
+}
+
+.key.black:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 1),
+    0 6px 10px rgba(0, 0, 0, 0.9),
+    inset 0 2px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Key label */
+.key-label {
+  pointer-events: none;
+}
+
+/* ===== Utility ===== */
+
+.hint {
+  font-size: 13px;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 720px) {
+  .card {
+    padding: 18px 16px 16px;
+  }
+
+  .knob-block {
+    min-width: 90px;
+  }
+
+  .keyboard {
+    height: 180px;
+  }
+}
+
+@media (max-width: 540px) {
+  body {
+    padding-top: 22px;
+  }
+
+  h1 {
+    font-size: 24px;
+    letter-spacing: 0.2em;
+    text-align: center;
+  }
+
+  .row {
+    gap: 10px;
+  }
+
+  button {
+    font-size: 11px;
+    padding: 7px 14px;
+  }
+
+  .keyboard {
+    height: 170px;
+  }
+}
